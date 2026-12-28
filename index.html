@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Coach 2027">
+<meta name="theme-color" content="#0f1720">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Coach 2027 — Reynald</title>
+<style>
+:root{--bg:#0f1720;--card:#18222e;--card2:#212d3b;--txt:#e8eef4;--mut:#93a3b5;--acc:#ff7a1a;--ok:#2fbf71;--run:#3aa0ff;--warn:#f2c94c;--bord:#2a3848}
+@media (prefers-color-scheme: light){:root{--bg:#f2f4f7;--card:#ffffff;--card2:#eef2f6;--txt:#14202c;--mut:#5b6b7c;--bord:#d6dee7;--warn:#9a6b00}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);font-size:15px;line-height:1.45;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--bord)}
+header h1{font-size:18px;margin:0}
+.mut{color:var(--mut)}.small{font-size:13px}
+main{max-width:760px;margin:0 auto;padding:12px}
+h2{font-size:18px;margin:6px 0 8px}h3{font-size:16px;margin:4px 0 6px}
+p{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--bord);border-radius:14px;padding:14px;margin-bottom:12px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--card2);margin-right:6px}
+.tag.gym{color:var(--acc)}.tag.run{color:var(--run)}.tag.ok{color:var(--ok)}
+.warn{color:var(--warn)}
+button,.btn{font:inherit;border-radius:10px;border:1px solid var(--bord);background:var(--card2);color:var(--txt);padding:10px 14px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.btn-acc{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn-ok{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.daynav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.daynav .d{text-align:center;flex:1;font-weight:600}
+.ex{border-top:1px solid var(--bord);padding-top:10px;margin-top:10px}
+.ex:first-of-type{border-top:0}
+.cible{font-weight:600;color:var(--acc)}
+.last{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.setrow{display:grid;grid-template-columns:34px 1fr 1fr 52px;gap:8px;align-items:center;margin:6px 0}
+.setrow.nokg{grid-template-columns:34px 2fr 52px}
+input,select,textarea{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--bord);background:var(--card2);color:var(--txt);min-width:0}
+textarea{min-height:70px}
+.chk{padding:10px 0;font-weight:700;font-size:18px}
+.chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:3px}
+.week .day{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid var(--bord);cursor:pointer}
+.week .day:first-child{border-top:0}
+.week .day>div:last-child{white-space:nowrap}
+.week .day.today{background:var(--card2);border-radius:10px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.stat div{background:var(--card2);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 4px;border-top:1px solid var(--bord);vertical-align:top}
+.tblwrap{overflow-x:auto}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bord);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav.tabs button{flex:1;background:none;border:0;border-radius:0;color:var(--mut);padding:10px 2px;font-size:12px}
+nav.tabs button span{display:block;font-size:18px}
+nav.tabs button.on{color:var(--acc);font-weight:600}
+#timer{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:6;display:none;background:var(--card);border-top:1px solid var(--bord);padding:8px 12px}
+#timer.show{display:block}
+#timer .row{justify-content:space-between;flex-wrap:nowrap}
+#tval{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;min-width:80px}
+#timer.fin{background:var(--ok)}#timer.fin #tval{color:#fff}
+#timer button{padding:8px 10px}
+#tflags{font-size:11px;color:var(--mut)}
+.supp{display:flex;gap:10px}
+.supp button{flex:1}
+.done-banner{background:var(--ok);color:#fff;border-radius:10px;padding:8px 12px;font-weight:600;margin-top:10px;text-align:center}
+.outils{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.outils button.actif{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:600}
+details.demo-d{margin:8px 0;background:var(--card2);border-radius:10px;padding:8px 10px}
+details.demo-d summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--acc);list-style:none}
+details.demo-d summary::-webkit-details-marker{display:none}
+.demo-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin-top:8px}
+@media (max-width:420px){.demo-g{grid-template-columns:1fr}}
+svg.sim,svg.bodymap{width:100%;max-width:300px;display:block;margin:0 auto}
+.seg{stroke:var(--txt);stroke-width:5;stroke-linecap:round}
+.seg.sec{opacity:.45}.seg.work{stroke:var(--acc)}
+.tete{fill:var(--txt)}.halt{fill:var(--mut)}
+.cable{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:3 3}
+.plat{stroke:var(--mut);stroke-width:5;stroke-linecap:round}
+.pr{stroke:var(--mut);stroke-width:2}.pf{fill:var(--bord);stroke:var(--mut);stroke-width:1}
+.sil{fill:var(--bord)}.mn{fill:transparent}.mp{fill:#ff7a1a}.ms{fill:#f2c94c}
+.lbl{font-size:9px;fill:var(--mut)}
+.pt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+span.pt.mp{background:#ff7a1a}span.pt.ms{background:#f2c94c}
+.prise{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:10px;padding:8px}
+.prise-ico{text-align:center;flex:0 0 auto}.main{fill:#e0a37a;stroke:#9a5b33}.barre{fill:var(--mut)}
+</style>
+</head>
+<body>
+<div id="app">
+<header><h1>Coach 2027 — Reynald</h1><div class="small mut" id="hsub"></div></header>
+<main id="main" aria-live="polite"></main>
+<div id="timer" role="timer">
+  <div class="row">
+    <div><div class="small" id="tlab">Repos</div><div id="tval">0:00</div><div id="tflags"></div></div>
+    <div class="row" style="gap:6px">
+      <button type="button" data-t="60">60 s</button>
+      <button type="button" data-t="90">90 s</button>
+      <button type="button" data-t="120">2 min</button>
+      <button type="button" data-t="0">Stop</button>
+    </div>
+  </div>
+</div>
+<nav class="tabs">
+  <button type="button" data-tab="jour"><span>📅</span>Séance</button>
+  <button type="button" data-tab="semaine"><span>🗓️</span>Semaine</button>
+  <button type="button" data-tab="plan"><span>📋</span>Plan</button>
+  <button type="button" data-tab="suivi"><span>📈</span>Suivi</button>
+  <button type="button" data-tab="reglages"><span>⚙️</span>Réglages</button>
+</nav>
+</div>
+<script>
+(function(){
+const KEY='coach2027_v1';const EXPORT_NOM='coach2027_sauvegarde_';
+const JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const PH={1:'rep',2:'rep',3:'rep',4:'all',5:'con',6:'con',7:'con',8:'all',9:'dev',10:'dev',11:'dev',12:'all'};
+const PHI={
+ rep:{nom:'Reprise',rk:'rep',dS:-1,rpe:'6-7/10 — garde 3 à 4 répétitions en réserve. On réapprend les gestes, on ne cherche pas l’échec.'},
+ all:{nom:'Allègement',rk:'rep',dS:-1,rpe:'6/10 — charges réduites de 10 %, une série de moins. Le corps assimile.'},
+ con:{nom:'Construction',rk:'con',dS:0,rpe:'7-8/10 — garde 2 à 3 répétitions en réserve.'},
+ dev:{nom:'Développement',rk:'dev',dS:0,rpe:'8-9/10 — garde 1 à 2 répétitions en réserve sur la dernière série.'}
+};
+const GYM={
+ A:{titre:'Salle A — Haut du corps (force et volume)',court:'Salle A · Haut du corps',
+  echauf:'5 min de rameur ou vélo, 2 séries légères à l’élastique (rotations externes, tirages), puis 1 série d’approche à 50 % sur le premier exercice.',
+  ex:[
+  {id:'dc_neutre',nom:'Développé haltères prise neutre (paumes face à face), banc à 15°',s:4,r:{rep:'10-12',con:'8-10',dev:'8-10'},repos:120,note:'Épaule gauche : coudes à 45° du buste, jamais écartés, descente jusqu’à la poitrine sans aller plus bas. Douleur > 3/10 : remplace par la presse pectoraux convergente.'},
+  {id:'tirage_vert',nom:'Tirage vertical poitrine, prise large',s:4,r:{rep:'10-12',con:'8-12',dev:'8-10'},repos:90,note:'Tirer avec les coudes, buste légèrement incliné.'},
+  {id:'dm_machine',nom:'Développé épaules à la machine, prise neutre',s:3,r:{rep:'10-12',con:'8-12',dev:'8-10'},repos:90,note:'Prise neutre = moins de contrainte pour l’épaule gauche. Ne descends pas sous le menton.'},
+  {id:'row_1bras',nom:'Rowing haltère un bras',s:3,r:{rep:'10-12',con:'10-12',dev:'8-10'},repos:75,note:'Répétitions par bras. Dos plat, tirer vers la hanche.'},
+  {id:'elev_lat',nom:'Élévations latérales haltères',s:3,r:'12-15',repos:60,note:'Charge légère, aucun élan. C’est ce muscle qui élargit la carrure.'},
+  {id:'curl_ext',nom:'Enchaînement : curl haltères + extension triceps à la poulie',s:3,r:{rep:'12',con:'10-12',dev:'10-12'},repos:60,note:'Les deux exercices sans pause, puis repos. Note la charge du curl.'}
+ ]},
+ B:{titre:'Salle B — Bas du corps et gainage',court:'Salle B · Bas du corps',
+  echauf:'5 min de vélo, mobilité hanches et chevilles (balancés de jambes, 10 squats au poids du corps).',
+  note:'Volume volontairement modéré : la course de jeudi doit rester possible. Jambes lourdes le lendemain = normal la 1re semaine seulement.',
+  ex:[
+  {id:'presse',nom:'Presse à cuisses',s:4,r:{rep:'12',con:'10-12',dev:'8-10'},repos:120,note:'Amplitude complète sans décoller le bassin du dossier.'},
+  {id:'sdt_roumain',nom:'Soulevé de terre roumain haltères',s:3,r:{rep:'10-12',con:'8-10',dev:'8'},repos:90,note:'Dos neutre, fesses vers l’arrière, étirement des ischios. Protège le dos et les descentes.'},
+  {id:'fente_bulg',nom:'Fente bulgare, pied arrière sur banc',s:3,r:{rep:'8',con:'8-10',dev:'8-10'},repos:75,note:'Répétitions par jambe. Stabilité du genou en descente de trail.'},
+  {id:'step_up',nom:'Montée sur banc haltères (step-up), banc à hauteur de genou',s:3,r:{rep:'8',con:'10',dev:'10-12'},repos:60,note:'Par jambe. Pousse uniquement avec la jambe du dessus : c’est l’exercice n°1 pour les côtes.'},
+  {id:'mollets',nom:'Mollets debout, descente lente en 3 s',s:3,r:'12-15',repos:45,note:'Prévention du tendon d’Achille et puissance en montée.'},
+  {id:'gainage',nom:'Gainage : planche + rotation résistée à la poulie (Pallof)',s:3,r:{rep:'30 s + 8/côté',con:'40 s + 10/côté',dev:'45 s + 12/côté'},repos:45,nokg:true,note:'Bassin neutre, respiration lente.'}
+ ]},
+ C:{titre:'Salle C — Haut du corps (volume)',court:'Salle C · Haut du corps volume',
+  echauf:'5 min de rameur, élastique pour les épaules, 1 série d’approche légère.',
+  ex:[
+  {id:'presse_incl',nom:'Presse pectoraux inclinée convergente (machine)',s:4,r:{rep:'10-12',con:'8-12',dev:'8-10'},repos:90,note:'Trajectoire guidée, plus douce pour l’épaule. Prends les poignées neutres si la machine le permet.'},
+  {id:'tirage_horiz',nom:'Tirage horizontal à la poulie',s:4,r:{rep:'10-12',con:'10-12',dev:'8-10'},repos:90,note:'Poitrine sortie, marquer 1 s en fin de mouvement.'},
+  {id:'ecarte_poulie',nom:'Écarté à la poulie vis-à-vis, du haut vers le bas',s:3,r:{rep:'12-15',con:'12',dev:'10-12'},repos:60,note:'Coudes légèrement fléchis, amplitude raisonnable. Remplace les dips, mauvais pour ton épaule.'},
+  {id:'face_pull',nom:'Tirage à la face à la poulie (face pull)',s:3,r:'15',repos:45,note:'Santé des épaules, posture. Indispensable à 50 ans.'},
+  {id:'elev_lat',nom:'Élévations latérales haltères',s:3,r:'15-20',repos:45,note:'Série longue, brûlure recherchée.'},
+  {id:'marteau_ext',nom:'Enchaînement : curl marteau + extension triceps au-dessus de la tête',s:3,r:'12',repos:60,note:'Les deux sans pause. Note la charge du curl.'}
+ ]}
+};
+const RUN=[
+ {mar:{t:'Footing 30 min',d:'30 min en endurance fondamentale (EF), terrain plat.'},jeu:{t:'Footing 30 min + 4 lignes droites',d:'30 min EF puis 4 lignes droites de 15 s (accélération progressive, retour en marchant).'},dim:{t:'Trail 50 min',d:'50 min EF au Ouen Toro. Marche active dans les montées raides. Objectif : retrouver les sensations, pas la vitesse.'}},
+ {mar:{t:'Footing 35 min',d:'35 min EF.'},jeu:{t:'Footing 35 min + 4 lignes droites',d:'35 min EF + 4 × 15 s.'},dim:{t:'Trail 55 min',d:'55 min EF au Ouen Toro, montées en marche active ou course très lente.'}},
+ {mar:{t:'Éveil : 6 × 30 s',d:'15 min EF, 6 × 30 s vif (7/10) avec 1 min 30 de trot, puis 10 min EF. Environ 40 min.'},jeu:{t:'Footing 40 min + 6 lignes droites',d:'40 min EF + 6 × 15 s.'},dim:{t:'Trail 1 h',d:'1 h EF au Ouen Toro. Montées douces courues, raides marchées.'}},
+ {mar:{t:'Footing 30 min (allègement)',d:'30 min EF sans forcer.'},jeu:{t:'Footing 30 min + 4 lignes droites',d:'30 min EF + 4 × 15 s.'},dim:{t:'Trail 45 min tranquille',d:'45 min plaisir au Ouen Toro. Semaine d’assimilation.'}},
+ {mar:{t:'Côtes 8 × 45 s',d:'15 min EF jusqu’à une côte régulière (Ouen Toro ou rue en pente), 8 × 45 s en montée à 8/10, redescente en trottinant, 10 min EF. Buste droit, petits pas, bras actifs.'},jeu:{t:'Footing 40 min',d:'40 min EF.'},dim:{t:'Trail 1 h 05 + 4 montées',d:'1 h 05 au Ouen Toro dont 4 montées courues de façon rythmée (7/10), redescente au trot.'}},
+ {mar:{t:'Fractionné 6 × 2 min',d:'15 min EF, 6 × 2 min soutenu / 1 min 30 trot, 10 min EF.'},jeu:{t:'Footing 45 min',d:'45 min EF.'},dim:{t:'Trail 1 h 10 + 5 montées',d:'1 h 10 dont 5 montées rythmées. Descentes : petits pas, regard loin devant.'}},
+ {mar:{t:'Côtes 6 × 1 min 30',d:'15 min EF, 6 × 1 min 30 en côte à 7-8/10, redescente au trot, 10 min EF. Garde la même foulée de la 1re à la dernière.'},jeu:{t:'Footing 45 min + 6 lignes droites',d:'45 min EF + 6 × 15 s.'},dim:{t:'Trail 1 h 15 + 6 montées',d:'1 h 15 dont 6 montées rythmées. Emporte de l’eau.'}},
+ {mar:{t:'Footing 35 min + 6 × 20 s (allègement)',d:'35 min EF avec 6 accélérations de 20 s.'},jeu:{t:'Footing 35 min',d:'35 min EF.'},dim:{t:'Trail 50 min tranquille',d:'50 min plaisir. Semaine d’assimilation.'}},
+ {mar:{t:'Seuil 3 × 8 min',d:'15 min EF, 3 × 8 min au seuil (7-8/10 : tu peux dire quelques mots, pas une phrase) / 2 min trot, 10 min EF.'},jeu:{t:'Footing 50 min',d:'50 min EF.'},dim:{t:'Trail 1 h 20',d:'1 h 20 au Ouen Toro en enchaînant les boucles, dénivelé progressif. Eau et électrolytes.'}},
+ {mar:{t:'Côtes longues 5 × 3 min',d:'15 min EF, 5 × 3 min en montée continue au seuil (7-8/10), redescente au trot, 10 min EF. Alterne course et marche rapide si la pente est raide.'},jeu:{t:'Footing 50 min + 6 lignes droites',d:'50 min EF + 6 × 15 s.'},dim:{t:'Trail 1 h 25 + descentes',d:'1 h 25 dont 4 descentes travaillées en relâchement (pas courts, fréquence rapide).'}},
+ {mar:{t:'Seuil 2 × 15 min',d:'15 min EF, 2 × 15 min au seuil / 3 min trot, 10 min EF.'},jeu:{t:'Footing 55 min',d:'55 min EF.'},dim:{t:'Trail 1 h 30',d:'1 h 30 au Ouen Toro, plus longue sortie du cycle. Gère l’eau et l’allure.'}},
+ {mar:{t:'Test 5 km',d:'15 min EF + quelques accélérations, puis 5 km à l’allure maximale que tu peux tenir de façon régulière. Note le temps : référence du cycle suivant. 10 min de retour au calme.'},jeu:{t:'Footing 35 min',d:'35 min EF, récupération du test.'},dim:{t:'Trail 1 h plaisir',d:'1 h libre au Ouen Toro. Bilan du cycle.'}}
+];
+const OPTIONNEL=[1,2,4,8,12];
+const DEF=()=>({start:'2027-01-04',poids:80,allure8:'6:00',notif:false,logs:{},supp:{},mesures:[]});
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.logs)return Object.assign(DEF(),s);}catch(e){}return DEF();}
+let S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){alert('Enregistrement impossible sur cet appareil (navigation privée ?).');}}
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const p=String(s).split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);};
+const addDays=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;};
+const today=()=>parse(iso(new Date()));
+const diffDays=(a,b)=>Math.round((parse(iso(a))-parse(iso(b)))/86400000);
+const fmt=d=>JOURS[d.getDay()]+' '+d.getDate()+' '+MOIS[d.getMonth()]+' '+d.getFullYear();
+const fmtc=d=>JOURS[d.getDay()].slice(0,3)+'. '+d.getDate()+' '+MOIS[d.getMonth()].slice(0,4)+'.';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:null;};
+const monday=d=>addDays(d,-((d.getDay()+6)%7));
+let view={tab:'jour',date:today()};
+function weekOf(d){const n=diffDays(d,parse(S.start));if(n<0)return {w:0,abs:0,cycle:0};const abs=Math.floor(n/7)+1;return {abs,w:((abs-1)%12)+1,cycle:Math.floor((abs-1)/12)+1};}
+function sessionFor(d){
+ const k=weekOf(d);if(!k.w)return {type:'pre'};
+ const base={w:k.w,abs:k.abs,cycle:k.cycle,ph:PH[k.w]};const dow=d.getDay();
+ if(dow===1)return Object.assign(base,{type:'gym',key:'A'});
+ if(dow===3)return Object.assign(base,{type:'gym',key:'B'});
+ if(dow===5)return Object.assign(base,{type:'gym',key:'C',optional:OPTIONNEL.includes(k.w)});
+ if(dow===2)return Object.assign(base,{type:'run',key:'mar',run:RUN[k.w-1].mar,heure:'18 h 30'});
+ if(dow===4)return Object.assign(base,{type:'run',key:'jeu',run:RUN[k.w-1].jeu,heure:'18 h 30'});
+ if(dow===0)return Object.assign(base,{type:'run',key:'dim',run:RUN[k.w-1].dim,heure:'6 h 30',trail:true});
+ return Object.assign(base,{type:'rest'});
+}
+function titre(s){if(s.type==='gym')return GYM[s.key].court+(s.optional?' (facultative)':'');if(s.type==='run')return (s.trail?'':'Course · ')+s.run.t;if(s.type==='rest')return 'Repos / mobilité';return 'Avant le démarrage';}
+function getLog(d){const k=iso(d);if(!S.logs[k])S.logs[k]={sets:{},run:{},done:false};const L=S.logs[k];L.sets=L.sets||{};L.run=L.run||{};return L;}
+function peekLog(d){return S.logs[iso(d)];}
+function lastPerf(exId,d){const k=iso(d);const keys=Object.keys(S.logs).filter(x=>x<k).sort().reverse();for(const x of keys){const a=(S.logs[x].sets||{})[exId];if(a&&a.some(v=>v&&(v.kg||v.reps))){return {date:x,txt:a.filter(v=>v&&(v.kg||v.reps)).map(v=>(v.kg?esc(v.kg)+' kg × ':'')+esc(v.reps||'?')).join(' · ')};}}return null;}
+const DEPART={dc_neutre:14,tirage_vert:40,dm_machine:20,row_1bras:16,elev_lat:6,curl_ext:10,presse:80,sdt_roumain:14,fente_bulg:6,step_up:6,mollets:40,presse_incl:25,tirage_horiz:40,ecarte_poulie:7.5,face_pull:15,marteau_ext:10};
+const DEPART_COEF=1;
+const MACH=['tirage_vert','dm_machine','presse','mollets','presse_incl','tirage_horiz'];
+function plage(r){const m=String(r).match(/(\d+)(?:-(\d+))?/);if(!m)return null;return {lo:+m[1],hi:+(m[2]||m[1])};}
+function arrondi(kg,ex){const pas=MACH.includes(ex)?2.5:1;return Math.max(pas,Math.round(kg/pas)*pas);}
+function chargeImposee(ex,d,reps,ph){
+ if(!(ex in DEPART))return null;
+ const k=iso(d);const keys=Object.keys(S.logs).filter(x=>x<k).sort().reverse();let prev=null;
+ for(const x of keys){const a=(S.logs[x].sets||{})[ex];if(a&&a.some(v=>v&&num(v.kg))){prev=a.filter(v=>v&&num(v.kg));break;}}
+ let kg,raison;const pl=plage(reps);
+ if(!prev){kg=DEPART[ex]*DEPART_COEF;raison='charge de départ estimée : si la 1re série est trop facile ou trop dure, ajuste et note la vraie charge';}
+ else{const base=Math.max(...prev.map(v=>num(v.kg)));const top=prev.filter(v=>num(v.kg)===base);const rp=top.map(v=>parseInt(v.reps,10)).filter(n=>isFinite(n));
+  const inc=MACH.includes(ex)?5:2;
+  if(pl&&rp.length&&rp.length>=Math.min(top.length,2)&&rp.every(n=>n>=pl.hi)){kg=base+inc;raison='objectif atteint la dernière fois : +'+inc+' kg';}
+  else if(pl&&rp.length&&rp.some(n=>n<pl.lo-1)){kg=base*0.95;raison='répétitions trop basses la dernière fois : charge légèrement réduite';}
+  else{kg=base;raison='même charge : vise plus de répétitions que la dernière fois';}}
+ if(ph==='all'){kg=kg*0.9;raison='semaine d’allègement : -10 %';}
+ return {kg:arrondi(kg,ex),raison};
+}
+/* ---------- Simulations des mouvements ---------- */
+const MUS={pecs:'Pectoraux',epaules_av:'Deltoïdes avant',epaules_ar:'Deltoïdes arrière',biceps:'Biceps',triceps:'Triceps',avant_bras:'Avant-bras',abdos:'Abdominaux',obliques:'Obliques',dorsaux:'Grand dorsal',milieu_dos:'Milieu du dos (rhomboïdes)',trapezes:'Trapèzes',lombaires:'Lombaires',fessiers:'Fessiers',quadriceps:'Quadriceps',ischios:'Ischio-jambiers',mollets:'Mollets'};
+const SOL='<line x1="0" y1="150" x2="200" y2="150" class="pr"/>';
+const DEMO={
+ dc_neutre:{vue:'De profil',p:['pecs'],s:['epaules_av','triceps'],prise:'neutre',ptxt:'Prise neutre : paumes face à face, pouces vers la tête. Coudes à 45° du buste, jamais écartés à l’horizontale (épaule gauche).',db:['W'],work:['S-E','E-W'],props:SOL+'<polygon points="35,104 140,120 140,126 35,110" class="pf"/><line x1="50" y1="108" x2="50" y2="150" class="pr"/><line x1="128" y1="122" x2="128" y2="150" class="pr"/>',
+  a:{H:[40,92],S:[55,100],P:[120,113],K:[145,100],A:[150,148],E:[68,118],W:[65,92]},b:{E:[58,75],W:[57,50]}},
+ tirage_vert:{vue:'De profil',p:['dorsaux'],s:['biceps','milieu_dos','epaules_ar'],prise:'pronation',ptxt:'Barre longue, prise large en pronation (paumes vers l’avant), mains à 1,5 fois la largeur des épaules. Tire la barre vers le haut de la poitrine, pas derrière la nuque.',cab:[[104,2,'W']],work:['S-E','E-W'],props:SOL+'<rect x="86" y="112" width="30" height="6" class="pf"/><line x1="100" y1="118" x2="100" y2="150" class="pr"/>',
+  a:{H:[92,52],S:[95,68],P:[100,110],K:[132,108],A:[132,148],E:[100,42],W:[104,18]},b:{H:[90,52],S:[94,68],E:[86,92],W:[99,64]}},
+ dm_machine:{vue:'De profil',p:['epaules_av'],s:['triceps','trapezes'],prise:'neutre',ptxt:'Poignées verticales (prise neutre), poignets dans l’axe des avant-bras. Le dos reste collé au dossier.',work:['S-E','E-W'],props:SOL+'<rect x="92" y="52" width="6" height="62" class="pf"/><rect x="92" y="112" width="34" height="6" class="pf"/>',
+  a:{H:[102,50],S:[102,68],P:[102,112],K:[132,112],A:[132,148],E:[114,88],W:[112,62]},b:{E:[106,44],W:[106,18]}},
+ row_1bras:{vue:'De profil',p:['dorsaux','milieu_dos'],s:['biceps','epaules_ar','avant_bras'],prise:'neutre',ptxt:'Prise neutre, paume tournée vers ton corps. Main et genou opposés en appui sur le banc, dos plat. Tire le coude vers la hanche.',db:['W'],work:['S-E','E-W'],props:SOL+'<rect x="55" y="115" width="105" height="7" class="pf"/><line x1="62" y1="122" x2="62" y2="150" class="pr"/><line x1="150" y1="122" x2="150" y2="150" class="pr"/>',
+  a:{H:[52,84],S:[68,92],P:[125,92],K:[128,113],A:[156,113],K2:[132,122],A2:[128,148],E2:[67,104],W2:[66,115],E:[70,112],W:[70,135]},b:{E:[93,80],W:[94,104]}},
+ elev_lat:{vue:'De face',p:['epaules_av','epaules_ar'],s:['trapezes'],noms:{epaules_av:'Deltoïdes (faisceau latéral)',epaules_ar:'Deltoïdes (faisceau latéral, vu de dos)'},prise:'neutre',ptxt:'Prise neutre, coudes légèrement fléchis. Monte jusqu’à l’horizontale des épaules, pas plus haut. Aucun élan.',db:['W','W2'],work:['S-E','E-W','S-E2','E2-W2'],props:SOL,
+  a:{H:[100,26],S:[100,44],P:[100,96],K:[93,122],A:[91,148],K2:[107,122],A2:[109,148],E:[92,70],W:[90,94],E2:[108,70],W2:[110,94]},b:{E:[78,46],W:[54,44],E2:[122,46],W2:[146,44]}},
+ curl_ext:{vue:'De profil (curl)',p:['biceps','triceps'],s:['avant_bras'],prise:'supination',ptxt:'Curl : prise en supination (paumes vers le haut), coudes collés au corps. Extension à la poulie : corde ou barre, coudes fixes, seul l’avant-bras bouge vers le bas.',db:['W'],work:['E-W'],props:SOL,
+  a:{H:[100,26],S:[100,44],P:[100,96],K:[101,122],A:[100,148],E:[106,70],W:[108,96]},b:{W:[120,48]}},
+ presse:{vue:'De profil',p:['quadriceps','fessiers'],s:['ischios'],prise:'aucune',ptxt:'Pieds à largeur de hanches au milieu de la plateforme. Mains sur les poignées latérales. Ne verrouille pas les genoux en haut.',plate:'A',work:['P-K','K-A'],props:'<polygon points="36,72 44,64 92,110 84,118" class="pf"/>',
+  a:{H:[45,66],S:[55,80],P:[85,112],K:[92,78],A:[122,86],E:[68,106],W:[80,118]},b:{K:[112,92],A:[140,70]}},
+ sdt_roumain:{vue:'De profil',p:['ischios','fessiers'],s:['lombaires','avant_bras'],prise:'pronation',ptxt:'Haltères en pronation (paumes vers les cuisses), qui glissent le long des jambes. Genoux légèrement fléchis et fixes, on recule les fesses.',db:['W'],work:['P-K','S-P'],props:SOL,
+  a:{H:[100,28],S:[100,46],P:[100,96],K:[103,122],A:[100,148],E:[100,72],W:[100,96]},b:{H:[54,62],S:[70,70],P:[112,96],K:[106,122],E:[70,94],W:[70,118]}},
+ fente_bulg:{vue:'De profil',p:['quadriceps','fessiers'],s:['ischios','obliques'],prise:'neutre',ptxt:'Haltères en prise neutre, bras le long du corps. Dessus du pied arrière posé sur le banc. Descends droit, le genou avant reste dans l’axe du pied.',db:['W'],work:['P-K','K-A'],props:SOL+'<rect x="138" y="120" width="44" height="7" class="pf"/><line x1="160" y1="127" x2="160" y2="150" class="pr"/>',
+  a:{H:[97,26],S:[98,44],P:[100,92],K:[86,120],A:[82,148],K2:[118,118],A2:[146,120],E:[98,68],W:[98,90]},b:{H:[97,48],S:[98,66],P:[102,114],K:[74,112],A:[80,148],K2:[118,144],E:[98,90],W:[98,112]}},
+ step_up:{vue:'De profil',p:['quadriceps','fessiers'],s:['mollets','ischios'],prise:'neutre',ptxt:'Haltères en prise neutre, bras le long du corps. Pied entier sur le banc. Pousse uniquement avec la jambe du dessus, sans impulsion de la jambe du sol.',db:['W'],work:['P-K','K-A'],props:SOL+'<rect x="100" y="123" width="50" height="27" class="pf"/>',
+  a:{H:[85,30],S:[85,48],P:[85,96],K2:[85,122],A2:[85,148],K:[112,100],A:[115,123],E:[85,72],W:[85,95]},b:{H:[118,12],S:[118,30],P:[118,76],K:[119,100],A:[118,123],K2:[102,98],A2:[96,118],E:[118,54],W:[118,76]}},
+ mollets:{vue:'De profil',p:['mollets'],s:[],prise:'aucune',ptxt:'Avant du pied sur la marche, talons dans le vide. Monte sur la pointe, puis descends lentement en 3 secondes sous le niveau de la marche.',work:['A-T','K-A'],props:SOL+'<rect x="106" y="146" width="34" height="4" class="pf"/>',
+  a:{H:[100,30],S:[100,48],P:[100,98],K:[100,124],A:[98,150],T:[114,146],E:[100,72],W:[100,96]},b:{H:[100,18],S:[100,36],P:[100,86],K:[100,112],A:[101,136],E:[100,60],W:[100,84]}},
+ gainage:{vue:'De profil (planche)',p:['abdos','obliques'],s:['lombaires','epaules_av'],prise:'aucune',ptxt:'Planche : avant-bras au sol, coudes sous les épaules, corps aligné. Rotation résistée (Pallof) : poignée de poulie tenue à deux mains contre le sternum, puis bras tendus devant toi sans laisser le buste tourner.',work:['S-P','P-K'],props:SOL,
+  a:{H:[38,108],S:[54,114],P:[112,124],K:[142,132],A:[170,140],T:[176,148],E:[54,146],W:[78,146]},b:{P:[112,121],K:[142,130]}},
+ presse_incl:{vue:'De profil',p:['pecs'],s:['epaules_av','triceps'],noms:{pecs:'Pectoraux (partie haute)'},prise:'neutre',ptxt:'Poignées neutres si la machine le permet, sinon pronation. Poignets droits, omoplates serrées contre le dossier.',work:['S-E','E-W'],props:SOL+'<polygon points="76,56 84,54 112,112 104,114" class="pf"/>',
+  a:{H:[84,52],S:[90,68],P:[108,112],K:[138,110],A:[138,148],E:[84,92],W:[104,76]},b:{E:[112,56],W:[136,46]}},
+ tirage_horiz:{vue:'De profil',p:['milieu_dos','dorsaux'],s:['biceps','epaules_ar'],prise:'neutre',ptxt:'Poignée triangle en prise neutre (paumes face à face). Buste droit, poitrine sortie, tire vers le nombril en serrant les omoplates.',cab:[[52,96,'W']],work:['S-E','E-W'],props:SOL+'<rect x="50" y="112" width="5" height="38" class="pf"/><rect x="98" y="118" width="32" height="6" class="pf"/>',
+  a:{H:[93,52],S:[98,68],P:[112,116],K:[80,104],A:[58,122],E:[82,80],W:[62,88]},b:{H:[112,50],S:[112,68],E:[134,86],W:[112,94]}},
+ ecarte_poulie:{vue:'De face',p:['pecs'],s:['epaules_av'],prise:'neutre',ptxt:'Poignées simples, poulies en position haute. Coudes légèrement fléchis et fixes, les mains se rejoignent devant le bas des pectoraux.',cab:[[12,8,'W'],[188,8,'W2']],work:['S-E','E-W','S-E2','E2-W2'],props:SOL,
+  a:{H:[100,26],S:[100,44],P:[100,96],K:[94,122],A:[90,148],K2:[106,122],A2:[110,148],E:[78,40],W:[56,30],E2:[122,40],W2:[144,30]},b:{E:[86,66],W:[97,88],E2:[114,66],W2:[103,88]}},
+ face_pull:{vue:'De profil',p:['epaules_ar','milieu_dos'],s:['trapezes'],prise:'neutre',ptxt:'Corde, poulie à hauteur du front. Prise neutre, puis écarte les mains de chaque côté de la tête en fin de mouvement, coudes hauts.',cab:[[20,38,'W']],work:['S-E','E-W'],props:SOL,
+  a:{H:[110,28],S:[110,46],P:[110,96],K:[110,122],A:[110,148],E:[88,48],W:[64,46]},b:{E:[128,38],W:[106,30]}},
+ marteau_ext:{vue:'De profil (curl marteau)',p:['biceps','triceps'],s:['avant_bras'],noms:{biceps:'Biceps et brachial'},prise:'neutre',ptxt:'Curl marteau : prise neutre (pouces vers le haut), coudes collés. Extension : un haltère tenu à deux mains derrière la tête, coudes pointés vers le plafond.',db:['W'],work:['E-W'],props:SOL,
+  a:{H:[100,26],S:[100,44],P:[100,96],K:[101,122],A:[100,148],E:[106,70],W:[108,96]},b:{W:[120,48]}}
+};
+const SEGS=[['H','S'],['S','P'],['P','K'],['K','A'],['A','T'],['S','E'],['E','W'],['S','E2'],['E2','W2'],['P','K2'],['K2','A2']];
+function corps(p,s){
+ const c=k=>p.includes(k)?'mp':(s.includes(k)?'ms':'mn');
+ const base=x=>`<circle cx="${x}" cy="20" r="9" class="sil"/><path d="M${x-22} 40 Q${x} 34 ${x+22} 40 L${x+18} 100 L${x-18} 100 Z" class="sil"/><rect x="${x-34}" y="42" width="11" height="58" rx="5" class="sil"/><rect x="${x+23}" y="42" width="11" height="58" rx="5" class="sil"/><rect x="${x-15}" y="100" width="13" height="82" rx="5" class="sil"/><rect x="${x+2}" y="100" width="13" height="82" rx="5" class="sil"/>`;
+ const F=60,B=180;
+ return `<svg viewBox="0 0 240 192" class="bodymap" role="img" aria-label="Muscles travaillés, de face et de dos">${base(F)}${base(B)}
+ <ellipse cx="${F-10}" cy="52" rx="10" ry="7" class="${c('pecs')}"/><ellipse cx="${F+10}" cy="52" rx="10" ry="7" class="${c('pecs')}"/>
+ <circle cx="${F-27}" cy="47" r="7" class="${c('epaules_av')}"/><circle cx="${F+27}" cy="47" r="7" class="${c('epaules_av')}"/>
+ <ellipse cx="${F-28}" cy="66" rx="4.5" ry="9" class="${c('biceps')}"/><ellipse cx="${F+28}" cy="66" rx="4.5" ry="9" class="${c('biceps')}"/>
+ <ellipse cx="${F-28}" cy="88" rx="4" ry="9" class="${c('avant_bras')}"/><ellipse cx="${F+28}" cy="88" rx="4" ry="9" class="${c('avant_bras')}"/>
+ <rect x="${F-7}" y="62" width="14" height="28" rx="3" class="${c('abdos')}"/>
+ <ellipse cx="${F-13}" cy="77" rx="3.5" ry="11" class="${c('obliques')}"/><ellipse cx="${F+13}" cy="77" rx="3.5" ry="11" class="${c('obliques')}"/>
+ <ellipse cx="${F-8}" cy="125" rx="6" ry="20" class="${c('quadriceps')}"/><ellipse cx="${F+8}" cy="125" rx="6" ry="20" class="${c('quadriceps')}"/>
+ <ellipse cx="${F-8}" cy="163" rx="4" ry="11" class="${c('mollets')}"/><ellipse cx="${F+8}" cy="163" rx="4" ry="11" class="${c('mollets')}"/>
+ <polygon points="${B-12},36 ${B+12},36 ${B+18},44 ${B},58 ${B-18},44" class="${c('trapezes')}"/>
+ <circle cx="${B-27}" cy="47" r="7" class="${c('epaules_ar')}"/><circle cx="${B+27}" cy="47" r="7" class="${c('epaules_ar')}"/>
+ <ellipse cx="${B}" cy="62" rx="6" ry="7" class="${c('milieu_dos')}"/>
+ <ellipse cx="${B-12}" cy="72" rx="8" ry="15" class="${c('dorsaux')}"/><ellipse cx="${B+12}" cy="72" rx="8" ry="15" class="${c('dorsaux')}"/>
+ <ellipse cx="${B-28}" cy="66" rx="4.5" ry="9" class="${c('triceps')}"/><ellipse cx="${B+28}" cy="66" rx="4.5" ry="9" class="${c('triceps')}"/>
+ <rect x="${B-6}" y="84" width="12" height="12" rx="3" class="${c('lombaires')}"/>
+ <ellipse cx="${B-8}" cy="106" rx="7.5" ry="8" class="${c('fessiers')}"/><ellipse cx="${B+8}" cy="106" rx="7.5" ry="8" class="${c('fessiers')}"/>
+ <ellipse cx="${B-8}" cy="132" rx="6" ry="16" class="${c('ischios')}"/><ellipse cx="${B+8}" cy="132" rx="6" ry="16" class="${c('ischios')}"/>
+ <ellipse cx="${B-8}" cy="163" rx="5" ry="11" class="${c('mollets')}"/><ellipse cx="${B+8}" cy="163" rx="5" ry="11" class="${c('mollets')}"/>
+ <text x="${F}" y="191" text-anchor="middle" class="lbl">face</text><text x="${B}" y="191" text-anchor="middle" class="lbl">dos</text></svg>`;
+}
+function iconePrise(t){
+ if(t==='aucune')return '';
+ const main=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="7" class="main"/>`;
+ let g;
+ if(t==='neutre')g=`<rect x="22" y="6" width="5" height="34" rx="2" class="barre"/><rect x="53" y="6" width="5" height="34" rx="2" class="barre"/>${main(24.5,23)}${main(55.5,23)}<text x="40" y="26" text-anchor="middle" class="lbl">↔</text>`;
+ else if(t==='pronation')g=`<rect x="4" y="22" width="72" height="5" rx="2" class="barre"/>${main(20,20)}${main(60,20)}<text x="40" y="12" text-anchor="middle" class="lbl">dos des mains</text>`;
+ else g=`<rect x="4" y="18" width="72" height="5" rx="2" class="barre"/>${main(20,26)}${main(60,26)}<text x="40" y="44" text-anchor="middle" class="lbl">paumes vers le haut</text>`;
+ const nom={neutre:'Prise neutre',pronation:'Pronation',supination:'Supination'}[t];
+ return `<div class="prise-ico"><svg viewBox="0 0 80 46" width="96" height="55" aria-hidden="true">${g}</svg><div class="small"><b>${nom}</b></div></div>`;
+}
+function demoHTML(id){
+ const D=DEMO[id];if(!D)return '';
+ const P=Object.assign({},D.a);let sim='';
+ (D.cab||[]).forEach(c=>{const w=P[c[2]];sim+=`<line class="cable" x1="${c[0]}" y1="${c[1]}" x2="${w[0]}" y2="${w[1]}" data-cab="${c[2]}"/>`;});
+ SEGS.forEach(([u,v])=>{if(P[u]&&P[v]){const w=(D.work||[]).includes(u+'-'+v),sec=/2$/.test(u+v);sim+=`<line class="seg${w?' work':''}${sec?' sec':''}" x1="${P[u][0]}" y1="${P[u][1]}" x2="${P[v][0]}" y2="${P[v][1]}" data-a="${u}" data-b="${v}"/>`;}});
+ if(P.H)sim+=`<circle class="tete" cx="${P.H[0]}" cy="${P.H[1]}" r="8" data-c="H"/>`;
+ (D.db||[]).forEach(k=>{sim+=`<rect class="halt" width="16" height="6" rx="2" x="${P[k][0]-8}" y="${P[k][1]-3}" data-db="${k}"/>`;});
+ if(D.plate)sim+=`<line class="plat" data-plate="${D.plate}" x1="0" y1="0" x2="0" y2="0"/>`;
+ const nm=k=>(D.noms&&D.noms[k])||MUS[k];
+ return `<div class="demo"><div class="demo-g"><div><svg viewBox="0 0 200 160" class="sim" data-id="${id}" role="img" aria-label="Animation du mouvement ${D.vue}">${D.props||''}${sim}</svg><div class="small mut" style="text-align:center">${D.vue} · en orange : la partie du corps qui bouge</div></div><div>${corps(D.p,D.s)}</div></div>
+ <p class="small"><span class="pt mp"></span><b>Principal :</b> ${D.p.map(nm).join(', ')}${D.s.length?`<br><span class="pt ms"></span><b>Secondaire :</b> ${D.s.map(nm).join(', ')}`:''}</p>
+ <div class="prise">${iconePrise(D.prise)}<p class="small" style="margin:0"><b>Prise et placement :</b> ${D.ptxt}</p></div></div>`;
+}
+const T0=Date.now();
+setInterval(()=>{
+ const svgs=document.querySelectorAll('details.demo-d[open] svg.sim');if(!svgs.length)return;
+ const ph=((Date.now()-T0)%3200)/3200,t=0.5-0.5*Math.cos(2*Math.PI*ph);
+ svgs.forEach(svg=>{const D=DEMO[svg.dataset.id];const pos=k=>{const a=D.a[k],b=(D.b&&D.b[k])||a;return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];};
+  svg.querySelectorAll('[data-a]').forEach(l=>{const p=pos(l.dataset.a),q=pos(l.dataset.b);l.setAttribute('x1',p[0]);l.setAttribute('y1',p[1]);l.setAttribute('x2',q[0]);l.setAttribute('y2',q[1]);});
+  svg.querySelectorAll('[data-c]').forEach(c=>{const p=pos(c.dataset.c);c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);});
+  svg.querySelectorAll('[data-db]').forEach(r=>{const p=pos(r.dataset.db);r.setAttribute('x',p[0]-8);r.setAttribute('y',p[1]-3);});
+  svg.querySelectorAll('[data-cab]').forEach(l=>{const p=pos(l.dataset.cab);l.setAttribute('x2',p[0]);l.setAttribute('y2',p[1]);});
+  svg.querySelectorAll('[data-plate]').forEach(l=>{const p=pos(l.dataset.plate);l.setAttribute('x1',p[0]-12);l.setAttribute('y1',p[1]-12);l.setAttribute('x2',p[0]+12);l.setAttribute('y2',p[1]+12);});
+ });
+},40);
+/* ---------- Écran allumé et alertes montre (V5) ---------- */
+let WL=null,wlVoulu=false,SWR=null;
+const wlDispo=()=>'wakeLock' in navigator;
+const notifDispo=()=>'Notification' in window&&'serviceWorker' in navigator&&location.protocol==='https:';
+function outilsMsg(t){const e=document.getElementById('outils_msg');if(e)e.textContent=t;}
+function majOutils(){
+ const b1=document.getElementById('btn_wl'),b2=document.getElementById('btn_notif');
+ if(b1){b1.classList.toggle('actif',!!WL);b1.textContent=WL?'🔆 Écran allumé : OUI':'🔆 Garder l’écran allumé';}
+ if(b2){const on=notifOK();b2.classList.toggle('actif',on);b2.textContent=on?'⌚ Alertes montre : OUI':'⌚ Activer les alertes montre';}
+ const f=document.getElementById('tflags');if(f)f.textContent=(WL?'écran allumé':'⚠ écran peut se verrouiller')+(notifOK()?' · alertes montre':'');
+}
+async function wakeOn(silencieux){
+ if(!wlDispo()){if(!silencieux)outilsMsg('Ton navigateur ne permet pas de garder l’écran allumé. Solution : Réglages iPhone → Luminosité et affichage → Verrouillage automatique → Jamais, pendant la séance.');return false;}
+ try{WL=await navigator.wakeLock.request('screen');wlVoulu=true;WL.addEventListener('release',()=>{WL=null;majOutils();});majOutils();if(!silencieux)outilsMsg('Écran maintenu allumé tant que Coach 2027 reste affiché.');return true;}
+ catch(e){if(!silencieux)outilsMsg('Impossible de garder l’écran allumé (mode économie d’énergie actif ?). Utilise le réglage Verrouillage automatique → Jamais.');return false;}
+}
+function wakeOff(){wlVoulu=false;if(WL){WL.release().catch(()=>{});WL=null;}majOutils();outilsMsg('L’écran peut de nouveau se verrouiller.');}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wlVoulu&&!WL)wakeOn(true);});
+function notifOK(){return !!S.notif&&'Notification' in window&&Notification.permission==='granted';}
+async function initSW(){if(!('serviceWorker' in navigator)||location.protocol!=='https:')return null;try{SWR=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;SWR=await navigator.serviceWorker.getRegistration()||SWR;return SWR;}catch(e){return null;}}
+async function envoyer(titreN,corpsN){
+ if(!notifOK())return;
+ try{const r=SWR||(await navigator.serviceWorker.getRegistration());if(r){await r.showNotification(titreN,{body:corpsN,tag:'coach-repos',renotify:true,icon:'icon-192.png'});return;}}catch(e){}
+ try{new Notification(titreN,{body:corpsN,tag:'coach-repos'});}catch(e){}
+}
+async function notifOn(){
+ if(!notifDispo()){outilsMsg('Alertes indisponibles ici. Elles ne fonctionnent que si Coach 2027 est ouvert depuis son icône sur l’écran d’accueil de l’iPhone, à une adresse https (GitHub Pages).');return;}
+ let p=Notification.permission;if(p!=='granted')p=await Notification.requestPermission();
+ if(p!=='granted'){outilsMsg('Notifications refusées. Réactive-les dans Réglages iPhone → Notifications → Coach 2027.');S.notif=false;save();majOutils();return;}
+ await initSW();S.notif=true;save();majOutils();
+ await envoyer('Coach 2027 — test','Si ce message apparaît sur ta Garmin, les alertes de repos fonctionnent.');
+ outilsMsg('Alertes activées. Une notification de test vient d’être envoyée : vérifie qu’elle arrive sur ta montre.');
+}
+function notifOff(){S.notif=false;save();majOutils();outilsMsg('Alertes montre désactivées.');}
+if(S.notif&&location.protocol==='https:')initSW();
+
+/* ---------- Rendu ---------- */
+const M=document.getElementById('main');
+function allures(){const m=String(S.allure8||'').match(/^(\d{1,2})[:'h,.](\d{2})$/);if(!m)return null;const b=(+m[1])*60+(+m[2]);if(b<180||b>600)return null;const f=s=>Math.floor(s/60)+':'+pad(Math.round(s%60));return {ef:f(b+50)+'-'+f(b+75),seuil:f(b-10)+'-'+f(b+5),sout:f(b-35)+'-'+f(b-20),base:f(b)};}
+function render(){
+ document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===view.tab));
+ const k=weekOf(today());
+ document.getElementById('hsub').textContent=k.w?('Semaine '+k.w+'/12 · '+PHI[PH[k.w]].nom+(k.cycle>1?' · cycle '+k.cycle:'')):('Démarrage le '+fmt(parse(S.start))+' · J-'+diffDays(parse(S.start),today()));
+ const f={jour:rJour,semaine:rSemaine,plan:rPlan,suivi:rSuivi,reglages:rReglages}[view.tab];
+ M.innerHTML=f();
+ document.getElementById('timer').classList.toggle('show',view.tab==='jour'&&sessionFor(view.date).type==='gym'||T.running);
+ majOutils();
+}
+function rJour(){
+ const d=view.date,s=sessionFor(d),isT=diffDays(d,today())===0;
+ let h=`<div class="daynav"><button type="button" data-act="prev" aria-label="Jour précédent">◀</button><div class="d">${isT?'Aujourd’hui<br>':''}<span class="${isT?'small mut':''}">${fmt(d)}</span></div><button type="button" data-act="next" aria-label="Jour suivant">▶</button></div>`;
+ if(!isT)h+=`<div class="row" style="justify-content:center;margin-bottom:10px"><button type="button" data-act="today">Revenir à aujourd’hui</button></div>`;
+ if(s.w)h+=`<p class="small mut" style="text-align:center">Semaine ${s.w}/12 · Phase ${PHI[s.ph].nom}${s.cycle>1?' · cycle '+s.cycle:''}</p>`;
+ if(s.type==='pre'){const j=diffDays(parse(S.start),d);h+=`<div class="card"><h2>Le plan démarre le ${fmt(parse(S.start))}</h2><p>Encore ${j} jour${j>1?'s':''}. D’ici là, après tes 3 semaines de coupure :</p><ul><li>1 à 2 footings de 20 à 25 min très faciles si tu en as envie.</li><li>10 min de mobilité (hanches, chevilles, épaules) 2 à 3 fois.</li><li>Pas de salle lourde : on garde la fraîcheur pour la semaine 1.</li><li>Commence la créatine dès maintenant (3 à 5 g par jour) : elle met 3 à 4 semaines à saturer les muscles sans phase de charge.</li></ul><button type="button" class="btn-acc" data-act="goStart">Voir la première séance</button></div>`;}
+ else if(s.type==='gym')h+=rGym(d,s);
+ else if(s.type==='run')h+=rRun(d,s);
+ else h+=`<div class="card"><span class="tag">Repos</span><h2>Repos ou mobilité</h2><p>Facultatif : 15 min de mobilité (hanches, chevilles, dos, épaules) ou une marche. Pas de course : la sortie trail est demain à 6 h 30.</p><p class="small mut">Prépare ton sac et ton eau ce soir.</p></div>`;
+ const sp=S.supp[iso(d)]||{};
+ h+=`<div class="card"><h3>Compléments du jour</h3><div class="supp"><button type="button" class="${sp.crea?'btn-ok':''}" data-act="supp" data-k="crea">${sp.crea?'✓ ':''}Créatine 3-5 g</button><button type="button" class="${sp.whey?'btn-ok':''}" data-act="supp" data-k="whey">${sp.whey?'✓ ':''}Whey</button></div><p class="small mut">Créatine tous les jours, repos compris. Whey après la séance ou pour compléter un repas pauvre en protéines.</p></div>`;
+ return h;
+}
+function rGym(d,s){
+ const g=GYM[s.key],P=PHI[s.ph],L=peekLog(d)||{sets:{},done:false};
+ let h=`<div class="card"><span class="tag gym">Salle · midi · 45 min</span>${L.done?'<span class="tag ok">Faite</span>':''}<h2>${g.titre}</h2>`;
+ h+=`<div class="outils"><button type="button" id="btn_wl" data-act="wl">🔆 Garder l’écran allumé</button><button type="button" id="btn_notif" data-act="notif">⌚ Activer les alertes montre</button></div><p class="small warn" id="outils_msg" role="status"></p>`;
+ if(s.optional)h+=`<p class="warn">Séance facultative cette semaine : seulement si tu te sens frais.</p>`;
+ if(s.w===12&&s.ph==='all')h+=`<p class="warn">Semaine bilan : séance allégée. Compare tes charges avec la semaine 1.</p>`;
+ h+=`<p><b>Intensité :</b> ${P.rpe}</p><p class="small mut"><b>Échauffement :</b> ${g.echauf}</p>${g.note?`<p class="small mut">${g.note}</p>`:''}<p class="small mut">Charges imposées : calculées à partir de ta dernière séance. Coche ✓ sans rien saisir si tu as fait la charge et le haut de la fourchette ; sinon, corrige les répétitions réellement faites. Le minuteur de repos démarre seul : alerte montre 10 s avant la fin, puis à la fin.</p></div><div class="card">`;
+ g.ex.forEach(ex=>{
+  const ci=chargeImposee(ex.id,d,typeof ex.r==='string'?ex.r:ex.r[P.rk],s.ph);const n=Math.max(2,ex.s+P.dS),reps=typeof ex.r==='string'?ex.r:ex.r[P.rk],arr=(L.sets[ex.id]||[]),lp=lastPerf(ex.id,d);
+  h+=`<div class="ex"><h3>${ex.nom}</h3><div><span class="cible">${n} × ${reps}</span> <span class="small mut">· repos ${ex.repos>=120?(ex.repos/60)+' min':ex.repos+' s'}</span></div>${ci?`<div class="cible" style="color:var(--txt)">Charge imposée : ${String(ci.kg).replace('.',',')} kg${MACH.includes(ex.id)?'':(/haltère|step|fente|marteau|curl/i.test(ex.nom)?' par haltère':'')}</div><div class="small mut">${ci.raison}</div>`:''}<div class="small mut">${ex.note}</div>${DEMO[ex.id]?`<details class="demo-d"><summary>▶ Voir le mouvement, les muscles et la prise</summary>${demoHTML(ex.id)}</details>`:''}<div class="last">${lp?'Dernière fois ('+fmtc(parse(lp.date))+') : '+lp.txt:'Première fois : choisis une charge que tu soulèves proprement.'}</div>`;
+  for(let i=0;i<n;i++){const v=arr[i]||{};
+   h+=`<div class="setrow ${ex.nokg?'nokg':''}"><span class="small mut">S${i+1}</span>${ex.nokg?'':`<input inputmode="decimal" aria-label="${esc(ex.nom)} série ${i+1} charge en kg" placeholder="${ci?String(ci.kg).replace('.',','):'kg'}" data-ci="${ci?ci.kg:''}" data-ex="${ex.id}" data-i="${i}" data-f="kg" value="${esc(v.kg)}">`}<input ${ex.nokg?'':'inputmode="numeric"'} aria-label="${esc(ex.nom)} série ${i+1} répétitions" placeholder="${ex.nokg?'fait / durée':'rép. ('+reps+')'}" data-ex="${ex.id}" data-i="${i}" data-f="reps" value="${esc(v.reps)}"><button type="button" class="chk ${v.ok?'on':''}" aria-label="Série ${i+1} faite" data-act="set" data-ex="${ex.id}" data-i="${i}" data-n="${n}" data-rest="${ex.repos}" data-nom="${esc(ex.nom)}">✓</button></div>`;}
+  h+=`</div>`;
+ });
+ h+=`<button type="button" class="${L.done?'':'btn-ok'}" style="width:100%;margin-top:12px" data-act="done">${L.done?'Annuler « séance faite »':'Séance terminée'}</button>${L.done?'<div class="done-banner">Séance enregistrée. Whey + hydratation.</div>':''}</div>`;
+ return h;
+}
+function rRun(d,s){
+ const L=peekLog(d)||{run:{},done:false},r=L.run||{},al=allures();
+ let h=`<div class="card"><span class="tag run">${s.trail?'Trail · Ouen Toro':'Course'} · ${s.heure}</span>${L.done?'<span class="tag ok">Faite</span>':''}<h2>${s.run.t}</h2><p>${s.run.d}</p>`;
+ if(s.key==='jeu')h+=`<p class="small mut">Lendemain de séance jambes : si les cuisses sont lourdes, reste en EF même si une accélération est prévue.</p>`;
+ h+=`<p class="small mut">${al?`<b>Tes allures sur le plat</b> (base ${al.base}/km sur 8 km) : <b>EF</b> ${al.ef}/km, conversation possible · <b>Seuil</b> ${al.seuil}/km · <b>Soutenu</b> ${al.sout}/km. `:`<b>EF</b> = conversation en phrases complètes (3-4/10). <b>Seuil</b> = 7-8/10. <b>Soutenu</b> = 8/10. `}En côte et en trail, oublie l’allure : seul le ressenti compte. <b>Montées raides</b> : marche rapide, mains sur les cuisses, c’est une technique de trail, pas un échec. ${s.trail?'Départ 6 h 30 : 500 ml d’eau au réveil, bidon au-delà d’1 h.':'18 h 30 à Nouméa = chaleur et humidité : hydrate-toi dans l’après-midi.'}</p></div>`;
+ h+=`<div class="card"><h3>Mon compte rendu</h3><div class="grid2"><div><label for="r_duree">Durée (min)</label><input id="r_duree" inputmode="numeric" data-run="duree" value="${esc(r.duree)}"></div><div><label for="r_km">Distance (km)</label><input id="r_km" inputmode="decimal" data-run="km" value="${esc(r.km)}"></div>${s.trail?`<div><label for="r_dp">Dénivelé + (m)</label><input id="r_dp" inputmode="numeric" data-run="dplus" value="${esc(r.dplus)}"></div>`:''}<div><label for="r_rpe">Ressenti (1-10)</label><select id="r_rpe" data-run="rpe"><option value="">—</option>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option ${String(r.rpe)===String(n)?'selected':''}>${n}</option>`).join('')}</select></div></div><label for="r_notes" style="margin-top:8px">Notes (sensations, douleurs, météo)</label><textarea id="r_notes" data-run="notes">${esc(r.notes)}</textarea><button type="button" class="${L.done?'':'btn-ok'}" style="width:100%;margin-top:10px" data-act="done">${L.done?'Annuler « séance faite »':'Séance terminée'}</button>${L.done?'<div class="done-banner">Bravo. Étirements doux et hydratation.</div>':''}</div>`;
+ return h;
+}
+function rSemaine(){
+ const m=monday(view.date),k=weekOf(m);
+ let h=`<div class="daynav"><button type="button" data-act="wprev" aria-label="Semaine précédente">◀</button><div class="d">${k.w?'Semaine '+k.w+'/12 · '+PHI[PH[k.w]].nom:'Avant le plan'}<br><span class="small mut">du ${fmtc(m)} au ${fmtc(addDays(m,6))}</span></div><button type="button" data-act="wnext" aria-label="Semaine suivante">▶</button></div><div class="card week">`;
+ let prev=0,faits=0;
+ for(let i=0;i<7;i++){const d=addDays(m,i),s=sessionFor(d),L=peekLog(d),isT=diffDays(d,today())===0;
+  const compte=(s.type==='run')||(s.type==='gym'&&!s.optional);if(compte)prev++;if(L&&L.done&&(s.type==='run'||s.type==='gym'))faits++;
+  h+=`<div class="day ${isT?'today':''}" role="button" tabindex="0" data-act="open" data-d="${iso(d)}"><div><div class="small mut">${fmtc(d)}${s.heure?' · '+s.heure:(s.type==='gym'?' · midi':'')}</div><div>${titre(s)}</div></div><div>${L&&L.done?'<span class="tag ok">✓</span>':(s.type==='rest'||s.type==='pre'?'':'<span class="small mut">à faire</span>')}</div></div>`;}
+ h+=`</div><div class="card"><b>${faits}</b> séance${faits>1?'s':''} faite${faits>1?'s':''} sur <b>${prev}</b> prévue${prev>1?'s':''} (hors facultative).</div>`;
+ return h;
+}
+function rPlan(){
+ const p=num(S.poids);
+ let h=`<div class="card"><h2>Ton plan sur 12 semaines</h2><p>Objectifs : reprendre la course et le trail sans blessure, renforcer le bas du corps pour les montées et les descentes, prendre du volume sur le haut du corps (épaules, pectoraux, dos, bras).</p><div class="tblwrap"><table><tr><th>Jour</th><th>Séance</th></tr><tr><td>Lundi midi</td><td>Salle A · Haut du corps</td></tr><tr><td>Mardi 18 h 30</td><td>Course · séance de qualité</td></tr><tr><td>Mercredi midi</td><td>Salle B · Bas du corps + gainage</td></tr><tr><td>Jeudi 18 h 30</td><td>Course · endurance facile</td></tr><tr><td>Vendredi midi</td><td>Salle C · Haut du corps volume</td></tr><tr><td>Samedi</td><td>Repos / mobilité</td></tr><tr><td>Dimanche 6 h 30</td><td>Trail Ouen Toro · sortie longue</td></tr></table></div><p class="small mut">Deux séances haut du corps contre une bas du corps : la course travaille déjà les jambes, et ton objectif de volume est en haut.</p></div>`;
+ h+=`<div class="card"><h3>Route vers le trail de 40 km (fin 2027)</h3><p class="small mut">Profil : 80 kg, 1,76 m, 6:00/km sur 8 km, trails de 12 km. Point faible : les côtes.</p><div class="tblwrap"><table><tr><th>Cycle</th><th>Période</th><th>Sortie longue visée</th><th>Priorité</th></tr><tr><td>1 (cette appli)</td><td>janv.-mars</td><td>12-15 km</td><td>Reprise, force des jambes, côtes courtes</td></tr><tr><td>2</td><td>avr.-juin</td><td>18-22 km</td><td>Côtes longues, 1 sortie par mois hors Ouen Toro avec plus de dénivelé</td></tr><tr><td>3</td><td>juil.-sept.</td><td>25-30 km</td><td>Endurance, ravitaillement en course, bâtons</td></tr><tr><td>4</td><td>oct.-déc.</td><td>32 km max, puis 40 km</td><td>Spécifique course, affûtage 2 semaines avant</td></tr></table></div><p class="small mut">Le Ouen Toro suffit pour le cycle 1. Au-delà, son dénivelé est trop faible pour préparer un 40 km : il faudra des sorties en montagne. On reconstruit le plan à chaque fin de cycle à partir de ton test de 5 km.</p></div>`;
+ h+=`<div class="card"><h3>Les phases</h3><ul><li><b>S1-S3 Reprise</b> : réapprentissage, intensité basse, 2 à 3 salles.</li><li><b>S4 Allègement</b>.</li><li><b>S5-S7 Construction</b> : charges en hausse, côtes et fractionné court.</li><li><b>S8 Allègement</b>.</li><li><b>S9-S11 Développement</b> : charges lourdes, travail au seuil, trail jusqu’à 1 h 30.</li><li><b>S12 Bilan</b> : test 5 km, séances allégées, puis nouveau cycle avec tes nouvelles charges.</li></ul></div>`;
+ h+=`<div class="card"><h3>Course semaine par semaine</h3><div class="tblwrap"><table><tr><th>S</th><th>Mardi</th><th>Jeudi</th><th>Dimanche</th></tr>${RUN.map((r,i)=>`<tr><td>${i+1}</td><td>${r.mar.t}</td><td>${r.jeu.t}</td><td>${r.dim.t}</td></tr>`).join('')}</table></div></div>`;
+ h+=`<div class="card"><h3>Règles du coach</h3><ul>
+ <li><b>Progression en salle</b> : quand tu atteins le haut de la fourchette sur toutes les séries avec une technique propre, l’application augmente la charge (+2 kg par haltère, +5 kg sur machine).</li>
+ <li><b>Course</b> : environ 80 % du temps en endurance facile. Ne jamais augmenter le volume de plus de 10 % d’une semaine à l’autre.</li>
+ <li><b>Épaule gauche</b> : pas de développé couché à la barre. Prise neutre, coudes rentrés, machines guidées. Tirage à la face (face pull) à chaque séance du vendredi : il protège l’épaule.</li>
+ <li><b>Douleur</b> : une douleur articulaire supérieure à 3/10 ou présente le lendemain = on retire l’exercice ou on reste en endurance facile. Douleur qui dure plus d’une semaine = consultation.</li>
+ <li><b>Séance manquée</b> : on ne rattrape pas, on reprend le plan au jour prévu.</li>
+ <li><b>Fatigue</b> : si tu dors moins de 6 h ou que tu es malade, la séance du jour devient une séance d’endurance facile ou un repos.</li>
+ <li><b>Chaleur</b> : janvier-mars à Nouméa, ralentis de 10 à 20 secondes au kilomètre sans culpabiliser ; c’est la sensation qui compte.</li>
+ <li><b>Santé</b> : à 50 ans, avant de reprendre le fractionné, un bilan médical avec épreuve d’effort est recommandé si tu n’en as pas fait récemment.</li></ul></div>`;
+ h+=`<div class="card"><h3>Nutrition et compléments</h3><ul>
+ <li><b>Protéines</b> : 1,6 à 2 g par kg et par jour${p?` → <b>${Math.round(p*1.6)} à ${Math.round(p*2)} g/jour</b> pour ${p} kg`:' (renseigne ton poids dans Réglages pour le calcul)'}, réparties sur 3 à 4 repas.</li>
+ <li><b>Whey</b> : 25 à 30 g après la salle, ou pour compléter un repas pauvre en protéines. Ce n’est qu’un complément de l’alimentation.</li>
+ <li><b>Créatine monohydrate</b> : 3 à 5 g chaque jour, repos compris, sans phase de charge. Bois davantage. Une prise de 1 à 2 kg sur la balance au début est de l’eau, c’est normal. En cas de problème rénal, demande l’avis de ton médecin.</li>
+ <li><b>Volume musculaire</b> : léger surplus calorique (+200 à 300 kcal/jour) ; sans cela, avec 3 courses par semaine, le volume ne viendra pas.</li>
+ <li><b>Sommeil</b> : 7 h minimum. C’est là que le muscle se construit.</li></ul></div>`;
+ return h;
+}
+function rSuivi(){
+ const keys=Object.keys(S.logs).sort();let gym=0,run=0,km=0,dp=0,min=0;
+ keys.forEach(k=>{const L=S.logs[k];if(!L.done)return;const s=sessionFor(parse(k));if(s.type==='gym')gym++;else if(s.type==='run'){run++;km+=num(L.run&&L.run.km)||0;dp+=num(L.run&&L.run.dplus)||0;min+=num(L.run&&L.run.duree)||0;}});
+ const crea=Object.values(S.supp).filter(x=>x&&x.crea).length;
+ let h=`<div class="card"><h2>Depuis le début</h2><div class="stat"><div><b>${gym}</b>séances salle</div><div><b>${run}</b>sorties course</div><div><b>${km.toFixed(1).replace('.',',')}</b>km</div><div><b>${Math.round(dp)}</b>m de D+</div><div><b>${Math.floor(min/60)} h ${pad(Math.round(min%60))}</b>de course</div><div><b>${crea}</b>jours de créatine</div></div></div>`;
+ const recent=keys.filter(k=>S.logs[k].done).reverse().slice(0,10);
+ h+=`<div class="card"><h3>Dernières séances</h3>${recent.length?'<div class="tblwrap"><table>'+recent.map(k=>{const s=sessionFor(parse(k)),r=S.logs[k].run||{};let det='';if(s.type==='run')det=[r.km?esc(r.km)+' km':'',r.duree?esc(r.duree)+' min':'',r.dplus?esc(r.dplus)+' m D+':'',r.rpe?'ressenti '+esc(r.rpe)+'/10':''].filter(Boolean).join(' · ');return `<tr><td>${fmtc(parse(k))}</td><td>${titre(s)}${det?'<br><span class="small mut">'+det+'</span>':''}</td></tr>`;}).join('')+'</table></div>':'<p class="mut">Aucune séance enregistrée pour l’instant.</p>'}</div>`;
+ h+=`<div class="card"><h3>Mesures (toutes les 2 semaines, le matin à jeun)</h3><div class="grid2"><div><label for="m_date">Date</label><input id="m_date" type="date" value="${iso(today())}"></div><div><label for="m_poids">Poids (kg)</label><input id="m_poids" inputmode="decimal"></div><div><label for="m_poit">Tour de poitrine (cm)</label><input id="m_poit" inputmode="decimal"></div><div><label for="m_bras">Tour de bras contracté (cm)</label><input id="m_bras" inputmode="decimal"></div><div><label for="m_taille">Tour de taille (cm)</label><input id="m_taille" inputmode="decimal"></div></div><p class="warn small" id="m_err"></p><button type="button" class="btn-acc" data-act="mesure" style="width:100%">Ajouter la mesure</button>${chart()}`;
+ const ms=S.mesures.slice().sort((a,b)=>a.date<b.date?1:-1);
+ if(ms.length)h+=`<div class="tblwrap"><table><tr><th>Date</th><th>Poids</th><th>Poitrine</th><th>Bras</th><th>Taille</th><th></th></tr>${ms.map(m=>`<tr><td>${fmtc(parse(m.date))}</td><td>${m.poids??''}</td><td>${m.poit??''}</td><td>${m.bras??''}</td><td>${m.taille??''}</td><td><button type="button" data-act="delm" data-id="${m.id}" aria-label="Supprimer">✕</button></td></tr>`).join('')}</table></div><p class="small mut">Objectif : poitrine et bras qui montent, taille stable.</p>`;
+ h+=`</div>`;return h;
+}
+function chart(){
+ const pts=S.mesures.filter(m=>m.poids!=null).sort((a,b)=>a.date<b.date?-1:1);if(pts.length<2)return '';
+ const W=320,H=110,pd=20,vs=pts.map(p=>p.poids),mn=Math.min(...vs),mx=Math.max(...vs),rg=(mx-mn)||1;
+ const xy=pts.map((p,i)=>[pd+i*(W-2*pd)/(pts.length-1),H-pd-(p.poids-mn)/rg*(H-2*pd)]);
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:520px;margin-top:10px" role="img" aria-label="Évolution du poids"><polyline fill="none" stroke="var(--acc)" stroke-width="2.5" points="${xy.map(p=>p.join(',')).join(' ')}"/>${xy.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--acc)"/><text x="${p[0]}" y="${p[1]-7}" font-size="10" text-anchor="middle" fill="var(--mut)">${pts[i].poids}</text>`).join('')}</svg>`;
+}
+function rReglages(){
+ return `<div class="card"><h2>Réglages</h2><label for="s_start">Date de début du plan (un lundi)</label><input id="s_start" type="date" value="${S.start}"><p class="small mut">Si tu choisis un autre jour, l’application prend le lundi de cette semaine.</p><label for="s_poids" style="margin-top:8px">Poids actuel (kg) — pour le calcul des protéines</label><input id="s_poids" inputmode="decimal" value="${esc(S.poids)}"><label for="s_allure" style="margin-top:8px">Allure moyenne sur 8 km (min:s par km)</label><input id="s_allure" value="${esc(S.allure8||'')}" placeholder="6:00"><p class="small mut" id="s_amsg"></p></div>
+ <div class="card"><h3>Montre Garmin et écran</h3><div class="outils"><button type="button" id="btn_wl" data-act="wl">🔆 Garder l’écran allumé</button><button type="button" id="btn_notif" data-act="notif">⌚ Activer les alertes montre</button></div><p class="small warn" id="outils_msg" role="status"></p><button type="button" data-act="testnotif" style="width:100%;margin-top:6px">Envoyer une notification de test</button>
+ <p class="small"><b>Réglages à faire une fois sur l’iPhone :</b></p><ol class="small"><li>Ouvre Coach 2027 depuis son icône de l’écran d’accueil (pas depuis Safari), puis active les alertes ci-dessus et accepte.</li><li>Réglages → Notifications → Coach 2027 : Autoriser, Centre de notifications activé, Aperçus « Toujours ».</li><li>Réglages → Bluetooth → ⓘ à côté de ta Epix Pro → « Partager les notifications système » activé.</li><li>Sur la montre : notifications intelligentes activées, y compris pendant les activités. Aucun mode Concentration actif sur l’iPhone.</li></ol>
+ <p class="small mut">Important : les alertes partent de l’iPhone. Si l’écran se verrouille, l’application est mise en pause et les alertes s’arrêtent. Garde donc l’écran allumé pendant la séance.</p></div>
+ <div class="card"><h3>Sauvegarde et transfert PC ⇄ iPhone</h3><p class="small mut">Les données restent sur l’appareil utilisé. Pour passer de l’un à l’autre : Exporter sur le premier, puis Importer le fichier sur le second (OneDrive, courriel ou AirDrop). Exporte aussi régulièrement par sécurité.</p><div class="row"><button type="button" class="btn-acc" data-act="export">Exporter mes données</button><label class="btn" for="s_import" style="margin:0;color:var(--txt);font-size:15px">Importer un fichier</label><input id="s_import" type="file" accept=".json,application/json" style="display:none"></div><p class="small" id="s_msg" role="status"></p></div>
+ <div class="card"><h3>Installer sur l’iPhone</h3><ol class="small"><li>Ouvre l’adresse GitHub Pages dans Safari.</li><li>Bouton Partager → « Sur l’écran d’accueil », option « Ouvrir comme app Web » activée.</li><li>Lance toujours Coach 2027 depuis cette icône : c’est indispensable pour les alertes montre.</li></ol></div>
+ <div class="card"><h3>Remise à zéro</h3><button type="button" data-act="reset">Effacer toutes mes données</button></div>`;
+}
+/* ---------- Minuteur ---------- */
+const T={end:0,iv:null,running:false,dur:0,warned:false,nom:''};let AC=null;
+const TB=document.getElementById('timer'),TV=document.getElementById('tval'),TL=document.getElementById('tlab');
+function unlock(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}}
+function beep(){try{unlock();if(!AC)return;[0,0.35,0.7].forEach(t=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(0.25,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+t+0.25);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+0.26);});}catch(e){}if(navigator.vibrate)navigator.vibrate([200,100,200]);}
+function startTimer(sec,nom){unlock();clearInterval(T.iv);TB.classList.remove('fin');if(!sec){T.running=false;TV.textContent='0:00';TL.textContent='Repos';return;}T.end=Date.now()+sec*1000;T.dur=sec;T.warned=false;T.nom=nom||T.nom||'';T.running=true;TL.textContent='Repos en cours';TB.classList.add('show');T.iv=setInterval(tick,250);tick();if(wlVoulu&&!WL)wakeOn(true);}
+function tick(){const r=Math.max(0,Math.ceil((T.end-Date.now())/1000));TV.textContent=Math.floor(r/60)+':'+pad(r%60);
+ if(!T.warned&&r<=10&&r>0&&T.dur>20){T.warned=true;envoyer('Repos : encore 10 s','Prépare-toi'+(T.nom?' : '+T.nom:''));}
+ if(r<=0){clearInterval(T.iv);T.running=false;TL.textContent='C’est reparti !';TB.classList.add('fin');beep();envoyer('Repos terminé','Série suivante'+(T.nom?' : '+T.nom:''));setTimeout(()=>TB.classList.remove('fin'),4000);}}
+TB.addEventListener('click',e=>{const b=e.target.closest('button');if(b)startTimer(parseInt(b.dataset.t,10)||0);});
+/* ---------- Événements ---------- */
+document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view.tab=b.dataset.tab;render();window.scrollTo(0,0);});
+M.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,d=view.date;
+ if(a==='prev'){view.date=addDays(d,-1);render();}
+ else if(a==='next'){view.date=addDays(d,1);render();}
+ else if(a==='today'){view.date=today();render();}
+ else if(a==='goStart'){view.date=parse(S.start);render();}
+ else if(a==='wprev'){view.date=addDays(monday(d),-7);render();}
+ else if(a==='wnext'){view.date=addDays(monday(d),7);render();}
+ else if(a==='open'){view.date=parse(b.dataset.d);view.tab='jour';render();window.scrollTo(0,0);}
+ else if(a==='wl'){if(WL)wakeOff();else wakeOn(false);}
+ else if(a==='notif'){if(notifOK())notifOff();else notifOn();}
+ else if(a==='testnotif'){if(!notifOK()){outilsMsg('Active d’abord les alertes montre.');return;}envoyer('Coach 2027 — test','Notification de test pour ta Garmin.');outilsMsg('Notification de test envoyée.');}
+ else if(a==='supp'){const k=iso(d);S.supp[k]=S.supp[k]||{};S.supp[k][b.dataset.k]=!S.supp[k][b.dataset.k];save();render();}
+ else if(a==='set'){const L=getLog(d),ex=b.dataset.ex,i=+b.dataset.i;L.sets[ex]=L.sets[ex]||[];L.sets[ex][i]=L.sets[ex][i]||{};const v=L.sets[ex][i];v.ok=!v.ok;
+  if(v.ok&&!v.kg){const inp=M.querySelector(`input[data-ex="${ex}"][data-i="${i}"][data-f="kg"]`);if(inp&&inp.dataset.ci){v.kg=inp.dataset.ci;inp.value=inp.dataset.ci;}}
+  if(v.ok&&!v.reps){const r=M.querySelector(`input[data-ex="${ex}"][data-i="${i}"][data-f="reps"]`);const pl=r&&plage(r.placeholder);if(pl&&!r.placeholder.includes('fait')){v.reps=String(pl.hi);r.value=v.reps;}}
+  save();b.classList.toggle('on',v.ok);
+  if(v.ok){if(!WL&&wlDispo())wakeOn(true);const n=+b.dataset.n;startTimer(parseInt(b.dataset.rest,10)||90,b.dataset.nom+(i+1<n?' (série '+(i+2)+'/'+n+')':' terminé, exercice suivant'));}}
+ else if(a==='done'){const L=getLog(d);L.done=!L.done;save();render();}
+ else if(a==='mesure'){const g=id=>num(document.getElementById(id).value);const m={id:Date.now(),date:document.getElementById('m_date').value||iso(today()),poids:g('m_poids'),poit:g('m_poit'),bras:g('m_bras'),taille:g('m_taille')};const err=document.getElementById('m_err');if([m.poids,m.poit,m.bras,m.taille].every(x=>x==null)){err.textContent='Renseigne au moins une valeur.';return;}if((m.poids!=null&&(m.poids<30||m.poids>250))||[m.poit,m.bras,m.taille].some(x=>x!=null&&(x<10||x>250))){err.textContent='Valeur hors limites, vérifie la saisie.';return;}S.mesures.push(m);if(m.poids!=null)S.poids=m.poids;save();render();}
+ else if(a==='delm'){S.mesures=S.mesures.filter(m=>String(m.id)!==b.dataset.id);save();render();}
+ else if(a==='export'){const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download=EXPORT_NOM+iso(new Date())+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);document.getElementById('s_msg').textContent='Fichier exporté.';}
+ else if(a==='reset'){if(confirm('Effacer toutes les séances, mesures et réglages ?')){S=DEF();save();render();}}
+});
+M.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.day')){e.preventDefault();e.target.click();}});
+M.addEventListener('input',e=>{
+ const t=e.target,d=view.date;
+ if(t.dataset.ex){const L=getLog(d),ex=t.dataset.ex,i=+t.dataset.i;L.sets[ex]=L.sets[ex]||[];L.sets[ex][i]=L.sets[ex][i]||{};L.sets[ex][i][t.dataset.f]=t.value.trim().slice(0,20);save();}
+ else if(t.dataset.run){const L=getLog(d);L.run[t.dataset.run]=t.value.slice(0,1000);save();}
+});
+M.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id==='s_start'&&t.value){S.start=iso(monday(parse(t.value)));save();render();}
+ else if(t.id==='s_poids'){const p=num(t.value);S.poids=(p&&p>30&&p<250)?p:'';save();}
+ else if(t.id==='s_allure'){S.allure8=t.value.trim().slice(0,6);save();const al=allures();document.getElementById('s_amsg').textContent=al?'Allures calculées : '+al.ef+'/km en endurance facile.':(S.allure8?'Format attendu : 6:00':'');}
+ else if(t.id==='s_import'&&t.files&&t.files[0]){const r=new FileReader();r.onload=()=>{const msg=document.getElementById('s_msg');try{const o=JSON.parse(r.result);if(!o||typeof o.logs!=='object')throw 0;if(confirm('Remplacer les données de cet appareil par celles du fichier ?')){S=Object.assign(DEF(),o);save();render();document.getElementById('s_msg').textContent='Import réussi.';}}catch(x){msg.textContent='Fichier invalide : ce n’est pas une sauvegarde Coach 2027.';}};r.readAsText(t.files[0]);}
+});
+render();
+})();
+</script>
+</body>
+</html>
